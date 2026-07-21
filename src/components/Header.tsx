@@ -24,19 +24,31 @@ export default async function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-        <Link href="/" className="text-xl font-bold tracking-tight text-neutral-900">
-          InfoVibe<span className="text-blue-600">X</span>
+    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/95 backdrop-blur">
+      <div className="hidden border-b border-neutral-100 bg-brand-950 sm:block">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-1.5 text-xs font-medium text-brand-200">
+          <span>Press Releases &middot; News &middot; Jobs — reviewed before publishing</span>
+          <span>
+            {new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+          </span>
+        </div>
+      </div>
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+        <Link href="/" className="font-serif text-2xl font-semibold tracking-tight text-brand-950">
+          InfoVibe<span className="text-accent-600">X</span>
         </Link>
-        <nav className="hidden gap-6 text-sm font-medium text-neutral-700 sm:flex">
+        <nav className="hidden gap-8 text-sm font-medium text-neutral-700 sm:flex">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:text-blue-600">
+            <Link
+              key={item.href}
+              href={item.href}
+              className="border-b-2 border-transparent pb-1 transition hover:border-accent-500 hover:text-brand-800"
+            >
               {item.label}
             </Link>
           ))}
           {isAdmin && (
-            <Link href="/admin" className="hover:text-blue-600">
+            <Link href="/admin" className="border-b-2 border-transparent pb-1 transition hover:border-accent-500 hover:text-brand-800">
               Admin
             </Link>
           )}
@@ -44,19 +56,25 @@ export default async function Header() {
         <div className="flex items-center gap-3 text-sm font-medium">
           {user ? (
             <>
-              <Link href="/submit" className="rounded-full bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
+              <Link
+                href="/submit"
+                className="rounded-md bg-brand-800 px-4 py-2 text-white shadow-sm transition hover:bg-brand-900"
+              >
                 Submit
               </Link>
-              <Link href="/account" className="text-neutral-700 hover:text-blue-600">
+              <Link href="/account" className="hidden text-neutral-700 hover:text-brand-800 sm:inline">
                 Account
               </Link>
             </>
           ) : (
             <>
-              <Link href="/login" className="text-neutral-700 hover:text-blue-600">
+              <Link href="/login" className="text-neutral-700 hover:text-brand-800">
                 Log in
               </Link>
-              <Link href="/signup" className="rounded-full bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
+              <Link
+                href="/signup"
+                className="rounded-md bg-brand-800 px-4 py-2 text-white shadow-sm transition hover:bg-brand-900"
+              >
                 Sign up
               </Link>
             </>
@@ -65,10 +83,15 @@ export default async function Header() {
       </div>
       <nav className="flex gap-5 overflow-x-auto border-t border-neutral-100 px-4 py-2 text-sm font-medium text-neutral-700 sm:hidden">
         {NAV.map((item) => (
-          <Link key={item.href} href={item.href} className="whitespace-nowrap hover:text-blue-600">
+          <Link key={item.href} href={item.href} className="whitespace-nowrap hover:text-brand-800">
             {item.label}
           </Link>
         ))}
+        {user && (
+          <Link href="/account" className="whitespace-nowrap hover:text-brand-800">
+            Account
+          </Link>
+        )}
       </nav>
     </header>
   );

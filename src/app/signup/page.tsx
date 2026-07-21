@@ -12,27 +12,27 @@ export default async function SignupPage({
 
   return (
     <div className="mx-auto max-w-sm px-4 py-16">
-      <h1 className="text-2xl font-bold text-neutral-900">Create an account</h1>
+      <h1 className="font-serif text-2xl font-semibold text-brand-950">Create an account</h1>
       {error && <p className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       <form action={signup} className="mt-6 flex flex-col gap-4">
         <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
           Full name
-          <input name="full_name" type="text" required className="rounded-md border border-neutral-300 px-3 py-2" />
+          <input name="full_name" type="text" required className="field-input" />
         </label>
         <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
           Email
-          <input name="email" type="email" required className="rounded-md border border-neutral-300 px-3 py-2" />
+          <input name="email" type="email" required className="field-input" />
         </label>
         <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
           Password
-          <input name="password" type="password" required minLength={6} className="rounded-md border border-neutral-300 px-3 py-2" />
+          <input name="password" type="password" required minLength={6} className="field-input" />
         </label>
-        <button type="submit" className="mt-2 rounded-full bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700">
+        <button type="submit" className="mt-2 rounded-md bg-brand-800 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-brand-900">
           Sign up
         </button>
       </form>
       <p className="mt-4 text-sm text-neutral-600">
-        Already have an account? <Link href="/login" className="text-blue-600 underline">Log in</Link>
+        Already have an account? <Link href="/login" className="text-brand-600 underline hover:text-brand-800">Log in</Link>
       </p>
     </div>
   );

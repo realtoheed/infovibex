@@ -46,10 +46,10 @@ export default async function PressReleaseDetail({ params }: Props) {
   return (
     <article className="mx-auto max-w-3xl px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">
+      <span className="text-xs font-semibold uppercase tracking-wide text-accent-600">
         Press Release{post.category ? ` · ${post.category}` : ""}
       </span>
-      <h1 className="mt-2 text-3xl font-bold leading-tight text-neutral-900 sm:text-4xl">{post.title}</h1>
+      <h1 className="mt-2 font-serif text-3xl font-semibold leading-tight text-brand-950 sm:text-4xl">{post.title}</h1>
       <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-neutral-500">
         {post.company_name && <span className="font-medium text-neutral-700">{post.company_name}</span>}
         {post.published_at && (

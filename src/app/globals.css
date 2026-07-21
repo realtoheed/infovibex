@@ -2,13 +2,46 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #14151a;
+
+  /* Editorial navy/ink brand palette */
+  --color-brand-50: #f2f6fa;
+  --color-brand-100: #e2eaf3;
+  --color-brand-200: #c2d3e6;
+  --color-brand-300: #92aecf;
+  --color-brand-400: #5c82b0;
+  --color-brand-500: #396193;
+  --color-brand-600: #294a76;
+  --color-brand-700: #1f3a60;
+  --color-brand-800: #182c49;
+  --color-brand-900: #101d31;
+  --color-brand-950: #0a1220;
+
+  /* Warm accent used sparingly for kickers/tags/highlights */
+  --color-accent-500: #b5872b;
+  --color-accent-600: #9c6f1d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
+  --font-serif: var(--font-newsreader);
+
+  --color-brand-50: var(--color-brand-50);
+  --color-brand-100: var(--color-brand-100);
+  --color-brand-200: var(--color-brand-200);
+  --color-brand-300: var(--color-brand-300);
+  --color-brand-400: var(--color-brand-400);
+  --color-brand-500: var(--color-brand-500);
+  --color-brand-600: var(--color-brand-600);
+  --color-brand-700: var(--color-brand-700);
+  --color-brand-800: var(--color-brand-800);
+  --color-brand-900: var(--color-brand-900);
+  --color-brand-950: var(--color-brand-950);
+
+  --color-accent-500: var(--color-accent-500);
+  --color-accent-600: var(--color-accent-600);
 }
 
 body {
@@ -17,32 +50,59 @@ body {
 }
 
 .prose-content {
-  line-height: 1.75;
+  line-height: 1.8;
+  font-size: 1.0625rem;
 }
 .prose-content p {
-  margin-top: 1.25em;
-  margin-bottom: 1.25em;
+  margin-top: 1.4em;
+  margin-bottom: 1.4em;
 }
 .prose-content h2 {
-  font-size: 1.4em;
-  font-weight: 700;
-  margin-top: 1.5em;
-  margin-bottom: 0.5em;
+  font-family: var(--font-newsreader);
+  font-size: 1.6em;
+  font-weight: 600;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  color: var(--color-brand-900);
 }
 .prose-content h3 {
-  font-size: 1.15em;
+  font-family: var(--font-newsreader);
+  font-size: 1.3em;
   font-weight: 600;
-  margin-top: 1.25em;
+  margin-top: 1.4em;
   margin-bottom: 0.5em;
+  color: var(--color-brand-900);
 }
 .prose-content ul, .prose-content ol {
-  margin: 1em 0;
+  margin: 1.2em 0;
   padding-left: 1.5em;
 }
 .prose-content li {
   margin: 0.4em 0;
 }
 .prose-content a {
-  color: #2563eb;
+  color: var(--color-brand-600);
   text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-content blockquote {
+  border-left: 3px solid var(--color-brand-300);
+  padding-left: 1.2em;
+  margin: 1.6em 0;
+  font-style: italic;
+  color: var(--color-brand-800);
+}
+
+/* Shared form control styling */
+.field-input {
+  border-radius: 0.5rem;
+  border: 1px solid #d4d4d8;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9375rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field-input:focus {
+  outline: none;
+  border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 3px var(--color-brand-100);
 }

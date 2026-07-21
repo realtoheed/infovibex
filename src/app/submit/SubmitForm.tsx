@@ -15,7 +15,7 @@ export default function SubmitForm({ isAdmin }: { isAdmin: boolean }) {
           name="type"
           value={type}
           onChange={(e) => setType(e.target.value as typeof type)}
-          className="rounded-md border border-neutral-300 px-3 py-2 font-normal"
+          className="field-input font-normal"
         >
           <option value="press_release">Press Release</option>
           <option value="job">Job Listing</option>
@@ -25,22 +25,22 @@ export default function SubmitForm({ isAdmin }: { isAdmin: boolean }) {
 
       <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
         Title
-        <input name="title" required className="rounded-md border border-neutral-300 px-3 py-2 font-normal" />
+        <input name="title" required className="field-input font-normal" />
       </label>
 
       <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
         Category (optional)
-        <input name="category" placeholder="e.g. Technology, Finance, Healthcare" className="rounded-md border border-neutral-300 px-3 py-2 font-normal" />
+        <input name="category" placeholder="e.g. Technology, Finance, Healthcare" className="field-input font-normal" />
       </label>
 
       <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
         Short excerpt / summary (used for SEO description)
-        <textarea name="excerpt" required rows={2} maxLength={200} className="rounded-md border border-neutral-300 px-3 py-2 font-normal" />
+        <textarea name="excerpt" required rows={2} maxLength={200} className="field-input font-normal" />
       </label>
 
       <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
         Full content (HTML allowed)
-        <textarea name="content" required rows={10} className="rounded-md border border-neutral-300 px-3 py-2 font-normal" />
+        <textarea name="content" required rows={10} className="field-input font-normal" />
       </label>
 
       <ImageUpload
@@ -54,7 +54,7 @@ export default function SubmitForm({ isAdmin }: { isAdmin: boolean }) {
       {(type === "press_release" || type === "job") && (
         <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
           Company name
-          <input name="company_name" className="rounded-md border border-neutral-300 px-3 py-2 font-normal" />
+          <input name="company_name" className="field-input font-normal" />
         </label>
       )}
 
@@ -69,11 +69,11 @@ export default function SubmitForm({ isAdmin }: { isAdmin: boolean }) {
           />
           <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
             Location
-            <input name="job_location" placeholder="e.g. Remote, New York, NY" className="rounded-md border border-neutral-300 px-3 py-2 font-normal" />
+            <input name="job_location" placeholder="e.g. Remote, New York, NY" className="field-input font-normal" />
           </label>
           <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
             Job type
-            <select name="job_type" className="rounded-md border border-neutral-300 px-3 py-2 font-normal">
+            <select name="job_type" className="field-input font-normal">
               <option value="Full-time">Full-time</option>
               <option value="Part-time">Part-time</option>
               <option value="Contract">Contract</option>
@@ -83,16 +83,16 @@ export default function SubmitForm({ isAdmin }: { isAdmin: boolean }) {
           </label>
           <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
             Salary range (optional)
-            <input name="salary_range" placeholder="e.g. $70,000 - $90,000" className="rounded-md border border-neutral-300 px-3 py-2 font-normal" />
+            <input name="salary_range" placeholder="e.g. $70,000 - $90,000" className="field-input font-normal" />
           </label>
           <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
             Apply URL
-            <input name="apply_url" type="url" required className="rounded-md border border-neutral-300 px-3 py-2 font-normal" />
+            <input name="apply_url" type="url" required className="field-input font-normal" />
           </label>
         </>
       )}
 
-      <button type="submit" className="mt-2 self-start rounded-full bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700">
+      <button type="submit" className="mt-2 self-start rounded-md bg-brand-800 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-brand-900">
         {isAdmin && type === "news" ? "Publish" : "Submit for review"}
       </button>
     </form>

@@ -35,7 +35,7 @@ export default async function AccountPage({
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-neutral-900">My Account</h1>
+        <h1 className="font-serif text-3xl font-semibold text-brand-950">My Account</h1>
         <form action={logout}>
           <button className="text-sm font-medium text-neutral-600 hover:text-red-600">Log out</button>
         </form>
@@ -46,7 +46,7 @@ export default async function AccountPage({
 
       <div className="mt-8 flex items-center justify-between">
         <h2 className="text-xl font-semibold text-neutral-900">My Submissions</h2>
-        <Link href="/submit" className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
+        <Link href="/submit" className="rounded-md bg-brand-800 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-900">
           New submission
         </Link>
       </div>
@@ -73,7 +73,7 @@ export default async function AccountPage({
               {post.status === "approved" && (
                 <Link
                   href={`/${POST_TYPE_PATH[post.type]}/${post.slug}`}
-                  className="text-sm text-blue-600 hover:underline"
+                  className="text-sm text-brand-600 hover:underline"
                 >
                   View
                 </Link>

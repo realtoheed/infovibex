@@ -65,8 +65,8 @@ export default async function JobDetail({ params }: Props) {
           </div>
         )}
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">Job Opening</span>
-          <h1 className="mt-1 text-2xl font-bold leading-tight text-neutral-900 sm:text-3xl">{post.title}</h1>
+          <span className="text-xs font-semibold uppercase tracking-wide text-accent-600">Job Opening</span>
+          <h1 className="mt-1 font-serif text-2xl font-semibold leading-tight text-brand-950 sm:text-3xl">{post.title}</h1>
           <div className="mt-2 flex flex-wrap gap-3 text-sm text-neutral-600">
             {post.company_name && <span className="font-medium text-neutral-800">{post.company_name}</span>}
             {post.job_location && <span>· {post.job_location}</span>}
@@ -88,7 +88,7 @@ export default async function JobDetail({ params }: Props) {
           href={post.apply_url}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="mt-8 inline-block rounded-full bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700"
+          className="mt-8 inline-block rounded-md bg-brand-800 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-brand-900"
         >
           Apply Now
         </a>

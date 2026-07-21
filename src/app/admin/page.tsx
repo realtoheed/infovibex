@@ -30,7 +30,7 @@ export default async function AdminPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="text-3xl font-bold text-neutral-900">Admin — Review Queue</h1>
+      <h1 className="font-serif text-3xl font-semibold text-brand-950">Admin — Review Queue</h1>
 
       <h2 className="mt-8 text-xl font-semibold text-neutral-900">
         Pending ({pending?.length ?? 0})
@@ -45,7 +45,7 @@ export default async function AdminPage() {
           <div key={post.id} className="rounded-lg border border-neutral-200 p-4">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">
+                <span className="text-xs font-semibold uppercase tracking-wide text-accent-600">
                   {POST_TYPE_LABEL[post.type]}
                 </span>
                 <h3 className="font-semibold text-neutral-900">{post.title}</h3>
@@ -71,7 +71,7 @@ export default async function AdminPage() {
                 <input
                   name="reason"
                   placeholder="Rejection reason"
-                  className="rounded-md border border-neutral-300 px-2 py-1.5 text-sm"
+                  className="field-input py-1.5 text-sm"
                 />
                 <button className="rounded-full bg-red-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-red-700">
                   Reject
@@ -87,7 +87,7 @@ export default async function AdminPage() {
         {(approved as Post[] | null)?.map((post) => (
           <div key={post.id} className="flex items-center justify-between rounded-lg border border-neutral-200 p-3">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">
+              <span className="text-xs font-semibold uppercase tracking-wide text-accent-600">
                 {POST_TYPE_LABEL[post.type]}
               </span>
               <p className="font-medium text-neutral-900">{post.title}</p>
